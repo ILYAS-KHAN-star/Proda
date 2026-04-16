@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Каталог — KNIVES A MILLION</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8f8f8;
+      color: #000;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      background: white;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e0e0e0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .header-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .categories {
+      padding: 16px;
+    }
+    .category-item {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .category-item:active {
+      transform: scale(0.98);
+    }
+    .category-icon {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-right: 16px;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .category-name {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 500;
+    }
+    .arrow {
+      font-size: 24px;
+      color: #c7c7cc;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      height: 74px;
+      z-index: 200;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #777777;
+      gap: 4px;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-item.active,
+    .nav-item:hover { color: #000000; }
+    .nav-icon { font-size: 26px; line-height: 1; }
+    .icon-home {
+      position: relative;
+      width: 26px;
+      height: 26px;
+    }
+    .icon-home .roof {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 20px;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 10px solid currentColor;
+    }
+    .icon-home .walls {
+      position: absolute;
+      bottom: 2px;
+      left: 5px;
+      width: 16px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top: none;
+    }
+    .icon-profile {
+      position: relative;
+      width: 26px;
+      height: 26px;
+    }
+    .icon-profile .head {
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+    .icon-profile .body {
+      position: absolute;
+      bottom: 2px;
+      left: 5px;
+      width: 16px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-title">Каталог</div>
+</div>
+<div class="categories">
+  <div class="category-item" data-category="kerambits">
+    <img src="static/images/k1.jpg" class="category-icon" alt="Керамбиты">
+    <div class="category-name">Керамбиты</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="kitchen">
+    <img src="static/images/b.jpg" class="category-icon" alt="Кухонные ножи">
+    <div class="category-name">Кухонные ножи</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="cutting">
+    <img src="static/images/c.jpg" class="category-icon" alt="Разделочные ножи">
+    <div class="category-name">Разделочные ножи</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="katana">
+    <img src="static/images/kat5.jpg" class="category-icon" alt="Катаны">
+    <div class="category-name">Катаны</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="sets">
+    <img src="static/images/e.jpg" class="category-icon" alt="Наборы ножей">
+    <div class="category-name">Наборы ножей</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="stationery">
+    <img src="static/images/f.jpg" class="category-icon" alt="Канцелярские ножи">
+    <div class="category-name">Канцелярские ножи</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="flashlights">
+    <img src="static/images/hp.jpg" class="category-icon" alt="Фонарики">
+    <div class="category-name">Фонарики</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="binoculars">
+    <img src="static/images/bin1.jpg" class="category-icon" alt="Бинокли">
+    <div class="category-name">Бинокли</div>
+    <div class="arrow">›</div>
+  </div>
+  <div class="category-item" data-category="axes">
+    <img src="static/images/axe1.jpg" class="category-icon" alt="Топоры">
+    <div class="category-name">Топоры</div>
+    <div class="arrow">›</div>
+  </div>
+  <!-- Добавь сюда свои категории, если нужно -->
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" id="homeNav">
+    <div class="nav-icon icon-home">
+      <div class="roof"></div>
+      <div class="walls"></div>
+    </div>
+    Главная
+  </div>
+  <div class="nav-item active" id="catalogNav">
+    <div class="nav-icon">≡</div>
+    Каталог
+  </div>
+  <div class="nav-item" id="favNav">
+    <div class="nav-icon">♥</div>
+    Избранное
+  </div>
+  <div class="nav-item" id="cartNav">
+    <div class="nav-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    Корзина
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon icon-profile">
+      <div class="head"></div>
+      <div class="body"></div>
+    </div>
+    Профиль
+  </div>
+</div>
+
+<script>
+const API_BASE = "http://localhost:8080/api/products";
+
+document.querySelectorAll('.category-item').forEach(item => {
+  item.addEventListener('click', function() {
+    const cat = this.dataset.category;
+    if (!cat) return;
+    window.location.href = `category.html?cat=${cat}`;
+  });
+});
+
+document.getElementById('homeNav').onclick = () => window.location.href = 'index.html';
+document.getElementById('favNav').onclick = () => window.location.href = 'index.html#favoritesSection';
+document.getElementById('cartNav').onclick = () => window.location.href = 'cart.html';
+</script>
+</body>
+</html>

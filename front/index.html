@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>KNIVES A MILLION</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: #111111;
+      min-height: 100vh;
+      padding-bottom: 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .main-header {
+      background:#000;
+      color:#fff;
+      padding:28px 20px 26px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      border-bottom:1px solid #111;
+    }
+    .logo-container {
+      text-align:center;
+      position:relative;
+    }
+    .logo-title {
+      font-size:20px;
+      letter-spacing:6px;
+      font-weight:600;
+    }
+    .logo-sub {
+      font-size:11px;
+      letter-spacing:4px;
+      opacity:0.6;
+      margin-top:6px;
+    }
+    .logo-line {
+      width:60px;
+      height:1px;
+      background:#fff;
+      margin:14px auto 0;
+      opacity:0.6;
+    }
+    .search-container {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      padding: 12px;
+      border-bottom: 1px solid #e0e0e0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    #searchInput {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #f8f8f8;
+      color: #222;
+    }
+    #searchInput::placeholder { color: #999; }
+    #filterBtn {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    #filterBtn.active {
+      background: #070707 !important;
+      color: white !important;
+      box-shadow: 0 0 0 2px rgba(45,93,163,0.4);
+    }
+    .filter-menu {
+      display: none;
+      position: absolute;
+      top: 58px;
+      right: 12px;
+      background: #111111;
+      color: #e0e0e0;
+      border: 1px solid #333;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.65);
+      z-index: 110;
+      min-width: 280px;
+      overflow: hidden;
+      padding-bottom: 8px;
+    }
+    .filter-header {
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      border-bottom: 1px solid #222;
+      background: #1a1a1a;
+    }
+    .range-inputs {
+      display: flex;
+      gap: 12px;
+      padding: 16px 18px 8px;
+    }
+    .input-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+    .input-group label {
+      font-size: 13px;
+      color: #aaa;
+    }
+    .input-group input {
+      background: #1c1c1c;
+      border: 1px solid #444;
+      border-radius: 8px;
+      color: #eee;
+      padding: 10px 36px 10px 12px;
+      font-size: 16px;
+      width: 100%;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #666;
+      box-shadow: 0 0 0 2px rgba(100,100,100,0.3);
+    }
+    .input-group input.invalid {
+      border-color: #c94d4d !important;
+      background: #2a1a1a;
+    }
+    .rub {
+      position: absolute;
+      right: 12px;
+      top: 36px;
+      color: #777;
+      font-size: 15px;
+      pointer-events: none;
+    }
+    .filter-actions {
+      display: flex;
+      gap: 10px;
+      padding: 0 18px 14px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .apply {
+      background: #0e0e0f;
+      color: white;
+    }
+    .apply:hover {
+      background: #0e0e0e;
+    }
+    .reset {
+      background: #333;
+      color: #ccc;
+    }
+    .reset:hover {
+      background: #444;
+    }
+    .quick-ranges {
+      padding: 0 18px 10px;
+      border-top: 1px solid #222;
+      margin-top: 6px;
+    }
+    .quick-item {
+      padding: 12px 0;
+      font-size: 14.5px;
+      color: #bbb;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .quick-item:hover {
+      color: #eee;
+    }
+    .section-title {
+      padding: 20px 14px 10px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #000;
+      background: #fff;
+    }
+    .horizontal-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 14px;
+      padding: 0 14px 20px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .horizontal-scroll::-webkit-scrollbar { display: none; }
+    .product-card {
+      flex: 0 0 164px;
+      width: 164px;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 12px 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    .product-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .favorite {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 22px;
+      color: #222;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.15s;
+      z-index: 2;
+    }
+    .favorite.active {
+      color: #000000;
+      transform: scale(1.15);
+    }
+    .product-name {
+      font-size: 13.5px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: #111;
+      font-weight: 400;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-height: 46px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .current-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: #000;
+    }
+    .old-price {
+      font-size: 13px;
+      color: #888;
+      text-decoration: line-through;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      height: 74px;
+      z-index: 200;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #777777;
+      gap: 4px;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-item.active,
+    .nav-item:hover { color: #000000; }
+    .nav-icon { font-size: 26px; line-height: 1; }
+    .icon-home {
+      position: relative;
+      width: 26px;
+      height: 26px;
+    }
+    .icon-home .roof {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 20px;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 10px solid currentColor;
+    }
+    .icon-home .walls {
+      position: absolute;
+      bottom: 2px;
+      left: 5px;
+      width: 16px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top: none;
+    }
+    .icon-profile {
+      position: relative;
+      width: 26px;
+      height: 26px;
+    }
+    .icon-profile .head {
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+    .icon-profile .body {
+      position: absolute;
+      bottom: 2px;
+      left: 5px;
+      width: 16px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="main-header">
+  <div class="logo-container">
+    <div class="logo-title">KNIVES A MILLION</div>
+    <div class="logo-sub">PREMIUM QUALITY</div>
+    <div class="logo-line"></div>
+  </div>
+</div>
+<div class="search-container">
+  <input id="searchInput" type="text" placeholder="Поиск..." />
+  <button id="filterBtn">Фильтр</button>
+  <div id="filterMenu" class="filter-menu">
+    <div class="filter-header">Диапазон цен</div>
+    <div class="range-inputs">
+      <div class="input-group">
+        <label>От</label>
+        <input type="text" id="minPriceInput" placeholder="0" />
+        <span class="rub">₽</span>
+      </div>
+      <div class="input-group">
+        <label>До</label>
+        <input type="text" id="maxPriceInput" placeholder="∞" />
+        <span class="rub">₽</span>
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button id="applyRangeBtn" class="action-btn apply">Применить</button>
+      <button id="resetRangeBtn" class="action-btn reset">Сбросить</button>
+    </div>
+    <div class="quick-ranges">
+      <div class="quick-item" data-min="0" data-max="500">До 500 ₽</div>
+      <div class="quick-item" data-min="500" data-max="1500">500 – 1 500 ₽</div>
+      <div class="quick-item" data-min="1500" data-max="4000">1 500 – 4 000 ₽</div>
+      <div class="quick-item" data-min="10000" data-max="999999">От 10 000 ₽</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Хиты продаж</div>
+<div class="horizontal-scroll" id="hitsScroll"></div>
+
+<div class="section-title">Новинки</div>
+<div class="horizontal-scroll" id="newScroll"></div>
+
+<div class="section-title">Популярные модели</div>
+<div class="horizontal-scroll" id="popularScroll"></div>
+
+<div class="section-title">Тактические ножи</div>
+<div class="horizontal-scroll" id="tacticalScroll"></div>
+
+<div class="section-title">Коллекционные экземпляры</div>
+<div class="horizontal-scroll" id="collectScroll"></div>
+
+<div id="favoritesSection">
+  <div class="section-title">Избранное</div>
+  <div class="horizontal-scroll" id="favoritesScroll"></div>
+  <div id="favEmpty" style="display:none; text-align:center; padding:40px; color:#888;">В избранном пока ничего нет</div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active">
+    <div class="nav-icon icon-home">
+      <div class="roof"></div>
+      <div class="walls"></div>
+    </div>
+    Главная
+  </div>
+  <div class="nav-item" id="catalogNav">
+    <div class="nav-icon">≡</div>
+    Каталог
+  </div>
+  <div class="nav-item" id="favNav">
+    <div class="nav-icon">♥</div>
+    Избранное
+  </div>
+  <div class="nav-item" id="cartNav">
+    <div class="nav-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    Корзина
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon icon-profile">
+      <div class="head"></div>
+      <div class="body"></div>
+    </div>
+    Профиль
+  </div>
+</div>
+
+<script>
+// ==================== КОНФИГУРАЦИЯ ====================
+const API_BASE = "http://127.0.0.1:8080/api/products";
+
+let allProducts = [];
+let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+let minPrice = 0;
+let maxPrice = Infinity;
+
+// ==================== DOM ЭЛЕМЕНТЫ ====================
+const sections = {
+  hitsScroll: document.getElementById('hitsScroll'),
+  newScroll: document.getElementById('newScroll'),
+  popularScroll: document.getElementById('popularScroll'),
+  tacticalScroll: document.getElementById('tacticalScroll'),
+  collectScroll: document.getElementById('collectScroll'),
+  favoritesScroll: document.getElementById('favoritesScroll')
+};
+
+const searchInput = document.getElementById('searchInput');
+const filterBtn = document.getElementById('filterBtn');
+const filterMenu = document.getElementById('filterMenu');
+const minInput = document.getElementById('minPriceInput');
+const maxInput = document.getElementById('maxPriceInput');
+const applyBtn = document.getElementById('applyRangeBtn');
+const resetBtn = document.getElementById('resetRangeBtn');
+const favEmpty = document.getElementById('favEmpty');
+
+// ==================== УТИЛИТЫ ====================
+function formatNumber(num) {
+  return num ? num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") : '';
+}
+
+function unformatNumber(str) {
+  return parseInt(str.replace(/\s/g, '')) || 0;
+}
+
+function hasCategory(product, cat) {
+  if (!product.categories || !Array.isArray(product.categories)) return false;
+  return product.categories.some(c => c.toLowerCase() === cat.toLowerCase());
+}
+
+// ==================== РАБОТА С ИЗБРАННЫМ ====================
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(fid => fid !== id);
+  } else {
+    favorites.push(id);
+  }
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+  updateContent();
+  renderFavorites();
+}
+
+// ==================== СОЗДАНИЕ КАРТОЧКИ ====================
+function createCard(item) {
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  const isFav = favorites.includes(item.id);
+
+  card.innerHTML = `
+    <div class="favorite ${isFav ? 'active' : ''}" data-id="${item.id}">${isFav ? '♥' : '♡'}</div>
+    <img src="static/images/${item.image}" alt="${item.name}" loading="lazy">
+    <div class="product-name">${item.name}</div>
+    <div class="price-block">
+      <div class="current-price">${item.price.toLocaleString('ru-RU')} ₽</div>
+      ${item.oldPrice ? `<div class="old-price">${item.oldPrice.toLocaleString('ru-RU')} ₽</div>` : '<div style="visibility:hidden;"> </div>'}
+    </div>
+  `;
+
+  card.onclick = (e) => {
+    if (e.target.closest('.favorite')) return;
+    window.location.href = `knife.html?id=${item.id}`;
+  };
+
+  const favIcon = card.querySelector('.favorite');
+  favIcon.onclick = (e) => {
+    e.stopPropagation();
+    toggleFavorite(item.id);
+  };
+
+  return card;
+}
+
+// ==================== РЕНДЕР ====================
+function renderSection(container, items) {
+  container.innerHTML = '';
+  if (items.length === 0) {
+    container.innerHTML = '<div style="padding:20px; color:#999; text-align:center; width:100%;">Ничего не найдено</div>';
+    return;
+  }
+  items.forEach(item => container.appendChild(createCard(item)));
+}
+
+function renderFavorites() {
+  const favItems = allProducts.filter(k => favorites.includes(k.id));
+  sections.favoritesScroll.innerHTML = '';
+  if (favItems.length === 0) {
+    favEmpty.style.display = 'block';
+  } else {
+    favEmpty.style.display = 'none';
+    favItems.forEach(item => sections.favoritesScroll.appendChild(createCard(item)));
+  }
+}
+
+// ==================== ОБНОВЛЕНИЕ КОНТЕНТА ====================
+function updateContent() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const filtered = allProducts.filter(k => {
+    const nameMatch = k.name.toLowerCase().includes(query);
+    const priceMatch = k.price >= minPrice && (maxPrice === Infinity || k.price <= maxPrice);
+    return nameMatch && priceMatch;
+  });
+
+  renderSection(sections.hitsScroll, filtered.filter(k => hasCategory(k, "хит")));
+  renderSection(sections.newScroll, filtered.filter(k => hasCategory(k, "новинка")));
+  renderSection(sections.popularScroll, filtered.filter(k => hasCategory(k, "популярная")));
+  renderSection(sections.tacticalScroll, filtered.filter(k => hasCategory(k, "тактический")));
+  renderSection(sections.collectScroll, filtered.filter(k => hasCategory(k, "коллекционный")));
+
+  renderFavorites();
+}
+
+// ==================== ЗАГРУЗКА ТОВАРОВ ====================
+async function loadProducts() {
+  try {
+    const res = await fetch(API_BASE);
+    if (!res.ok) throw new Error("Ошибка сервера");
+    allProducts = await res.json();
+    updateContent();
+    renderFavorites();
+  } catch (e) {
+    console.error("Не удалось загрузить товары:", e);
+    alert("Не удалось подключиться к серверу. Убедитесь, что backend запущен на http://127.0.0.1:8080");
+  }
+}
+
+// ==================== ФИЛЬТР ЦЕН ====================
+[minInput, maxInput].forEach(input => {
+  input.addEventListener('input', e => {
+    let val = unformatNumber(e.target.value);
+    if (!isNaN(val)) e.target.value = formatNumber(val);
+  });
+  input.addEventListener('focus', e => e.target.value = unformatNumber(e.target.value));
+  input.addEventListener('blur', e => {
+    let val = unformatNumber(e.target.value);
+    e.target.value = val > 0 ? formatNumber(val) : '';
+  });
+});
+
+function validateInputs() {
+  let minV = unformatNumber(minInput.value);
+  let maxV = unformatNumber(maxInput.value);
+  const invalid = minV > maxV && maxV > 0;
+  minInput.classList.toggle('invalid', invalid);
+  maxInput.classList.toggle('invalid', invalid);
+}
+
+[minInput, maxInput].forEach(inp => inp.addEventListener('input', validateInputs));
+
+function applyPriceFilter() {
+  let minVal = unformatNumber(minInput.value);
+  let maxVal = unformatNumber(maxInput.value);
+  if (minVal > maxVal && maxVal > 0) [minVal, maxVal] = [maxVal, minVal];
+  minPrice = minVal;
+  maxPrice = maxVal > 0 ? maxVal : Infinity;
+  updateContent();
+  updateFilterButtonText();
+  filterMenu.style.display = 'none';
+}
+
+applyBtn.onclick = applyPriceFilter;
+resetBtn.onclick = () => {
+  minPrice = 0;
+  maxPrice = Infinity;
+  minInput.value = '';
+  maxInput.value = '';
+  updateContent();
+  updateFilterButtonText();
+  filterMenu.style.display = 'none';
+};
+
+document.querySelectorAll('.quick-item').forEach(el => {
+  el.onclick = () => {
+    minPrice = Number(el.dataset.min);
+    maxPrice = Number(el.dataset.max);
+    minInput.value = minPrice === 0 ? '' : formatNumber(minPrice);
+    maxInput.value = maxPrice >= 999999 ? '' : formatNumber(maxPrice);
+    updateContent();
+    updateFilterButtonText();
+    filterMenu.style.display = 'none';
+  };
+});
+
+function updateFilterButtonText() {
+  let text = "Фильтр";
+  let active = false;
+  if (minPrice > 0 || (maxPrice !== Infinity && maxPrice < 9999999)) {
+    active = true;
+    let from = minPrice > 0 ? formatNumber(minPrice) : '';
+    let to = maxPrice !== Infinity ? formatNumber(maxPrice) : '';
+    if (from && to) text = `${from} – ${to} ₽`;
+    else if (from) text = `от ${from} ₽`;
+    else if (to) text = `до ${to} ₽`;
+  }
+  filterBtn.textContent = text;
+  filterBtn.classList.toggle('active', active);
+}
+
+// ==================== СОБЫТИЯ ====================
+searchInput.addEventListener('input', updateContent);
+
+filterBtn.addEventListener('click', function(e) {
+  e.stopPropagation();
+  filterMenu.style.display = filterMenu.style.display === 'block' ? 'none' : 'block';
+  if (filterMenu.style.display === 'block') {
+    minInput.value = minPrice > 0 ? formatNumber(minPrice) : '';
+    maxInput.value = maxPrice !== Infinity ? formatNumber(maxPrice) : '';
+    validateInputs();
+  }
+});
+
+document.addEventListener('click', function(e) {
+  if (!filterBtn.contains(e.target) && !filterMenu.contains(e.target)) {
+    filterMenu.style.display = 'none';
+  }
+});
+
+[maxInput, minInput].forEach(inp => {
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') applyPriceFilter();
+  });
+});
+
+document.getElementById('catalogNav').onclick = () => window.location.href = "katalog.html";
+document.getElementById('favNav').onclick = () => document.getElementById('favoritesSection').scrollIntoView({ behavior: 'smooth' });
+document.getElementById('cartNav').onclick = () => window.location.href = "cart.html";
+
+// ==================== ЗАПУСК ====================
+loadProducts();
+updateFilterButtonText();
+</script>
+</body>
+</html>

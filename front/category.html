@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Категория — KNIVES A MILLION</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: #111111;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      background: #000;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 110;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .back-wrapper {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 26px; font-weight: bold;
+    }
+    .cat-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      flex: 1;
+      text-align: center;
+    }
+    .search-container {
+      position: sticky;
+      top: 56px;
+      background: #ffffff;
+      padding: 12px;
+      border-bottom: 1px solid #e0e0e0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    #searchInput {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #f8f8f8;
+      color: #222;
+    }
+    #filterBtn {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .filter-menu {
+      display: none;
+      position: absolute;
+      top: 58px;
+      right: 12px;
+      background: #111111;
+      color: #e0e0e0;
+      border: 1px solid #333;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.65);
+      z-index: 110;
+      min-width: 280px;
+      padding-bottom: 8px;
+    }
+    .products-grid {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+      gap: 14px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      padding: 12px 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .product-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .favorite {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 22px;
+      color: #222;
+      cursor: pointer;
+    }
+    .favorite.active { color: #000000; transform: scale(1.15); }
+    .product-name {
+      font-size: 13.5px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: #111;
+      flex: 1;
+      text-align: center;
+    }
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .current-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: #000;
+    }
+    .old-price {
+      font-size: 13px;
+      color: #888;
+      text-decoration: line-through;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      height: 74px;
+      z-index: 200;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #777777;
+      gap: 4px;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-item.active,
+    .nav-item:hover { color: #000000; }
+    .nav-icon { font-size: 26px; line-height: 1; }
+    .icon-home {
+      position: relative;
+      width: 26px;
+      height: 26px;
+    }
+    .icon-home .roof {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 20px;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 10px solid currentColor;
+    }
+    .icon-home .walls {
+      position: absolute;
+      bottom: 2px;
+      left: 5px;
+      width: 16px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top: none;
+    }
+    .icon-profile {
+      position: relative;
+      width: 26px;
+      height: 26px;
+    }
+    .icon-profile .head {
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+    .icon-profile .body {
+      position: absolute;
+      bottom: 2px;
+      left: 5px;
+      width: 16px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <button class="back-wrapper" onclick="history.back()">←</button>
+  <div class="cat-title" id="categoryTitle">Категория</div>
+</div>
+<div class="search-container">
+  <input id="searchInput" type="text" placeholder="Поиск в категории..." />
+  <button id="filterBtn">Фильтр</button>
+  <div id="filterMenu" class="filter-menu">
+    <div class="filter-header">Диапазон цен</div>
+    <div class="range-inputs">
+      <div class="input-group">
+        <label>От</label>
+        <input type="text" id="minPriceInput" placeholder="0" />
+        <span class="rub">₽</span>
+      </div>
+      <div class="input-group">
+        <label>До</label>
+        <input type="text" id="maxPriceInput" placeholder="∞" />
+        <span class="rub">₽</span>
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button id="applyRangeBtn" class="action-btn apply">Применить</button>
+      <button id="resetRangeBtn" class="action-btn reset">Сбросить</button>
+    </div>
+    <div class="quick-ranges">
+      <div class="quick-item" data-min="0" data-max="500">До 500 ₽</div>
+      <div class="quick-item" data-min="500" data-max="1500">500 – 1 500 ₽</div>
+      <div class="quick-item" data-min="1500" data-max="4000">1 500 – 4 000 ₽</div>
+      <div class="quick-item" data-min="10000" data-max="999999">От 10 000 ₽</div>
+    </div>
+  </div>
+</div>
+<div class="products-grid" id="productsGrid"></div>
+
+<div class="bottom-nav">
+  <div class="nav-item" id="homeNav">
+    <div class="nav-icon icon-home"><div class="roof"></div><div class="walls"></div></div>
+    Главная
+  </div>
+  <div class="nav-item active" id="catalogNav">
+    <div class="nav-icon">≡</div>
+    Каталог
+  </div>
+  <div class="nav-item" id="favNav">
+    <div class="nav-icon">♥</div>
+    Избранное
+  </div>
+  <div class="nav-item" id="cartNav">
+    <div class="nav-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    Корзина
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon icon-profile"><div class="head"></div><div class="body"></div></div>
+    Профиль
+  </div>
+</div>
+
+<script>
+// ==================== КОНФИГУРАЦИЯ ====================
+const API_BASE = "http://127.0.0.1:8080/api/products";
+
+let allProducts = [];
+let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+let minPrice = 0;
+let maxPrice = Infinity;
+
+const params = new URLSearchParams(window.location.search);
+const catKey = params.get("cat") || "";
+document.getElementById("categoryTitle").textContent = catKey ? catKey.charAt(0).toUpperCase() + catKey.slice(1) : "Категория";
+
+async function loadProducts() {
+  try {
+    const res = await fetch(API_BASE);
+    allProducts = await res.json();
+    updateProducts();
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+function hasCategory(product, cat) {
+  if (!product.categories || !Array.isArray(product.categories)) return false;
+  return product.categories.some(c => c.toLowerCase() === cat.toLowerCase());
+}
+
+function createCard(item) {
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  const isFav = favorites.includes(item.id);
+
+  card.innerHTML = `
+    <div class="favorite ${isFav ? 'active' : ''}" data-id="${item.id}">${isFav ? '♥' : '♡'}</div>
+    <img src="static/images/${item.image}" alt="${item.name}" loading="lazy">
+    <div class="product-name">${item.name}</div>
+    <div class="price-block">
+      <div class="current-price">${item.price.toLocaleString('ru-RU')} ₽</div>
+      ${item.oldPrice ? `<div class="old-price">${item.oldPrice.toLocaleString('ru-RU')} ₽</div>` : '<div style="visibility:hidden;"> </div>'}
+    </div>
+  `;
+
+  card.onclick = (e) => {
+    if (e.target.closest('.favorite')) return;
+    window.location.href = `knife.html?id=${item.id}`;
+  };
+
+  card.querySelector('.favorite').onclick = (e) => {
+    e.stopPropagation();
+    if (favorites.includes(item.id)) {
+      favorites = favorites.filter(id => id !== item.id);
+    } else {
+      favorites.push(item.id);
+    }
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+    updateProducts();
+  };
+
+  return card;
+}
+
+function updateProducts() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  let filtered = allProducts.filter(p => {
+    const nameMatch = p.name.toLowerCase().includes(query);
+    const priceMatch = p.price >= minPrice && (maxPrice === Infinity || p.price <= maxPrice);
+    const categoryMatch = hasCategory(p, catKey);
+    return nameMatch && priceMatch && categoryMatch;
+  });
+
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
+  filtered.forEach(item => grid.appendChild(createCard(item)));
+}
+
+// Фильтр цен
+const minInput = document.getElementById('minPriceInput');
+const maxInput = document.getElementById('maxPriceInput');
+const filterBtn = document.getElementById('filterBtn');
+const filterMenu = document.getElementById('filterMenu');
+
+filterBtn.onclick = () => {
+  filterMenu.style.display = filterMenu.style.display === 'block' ? 'none' : 'block';
+};
+
+document.getElementById('applyRangeBtn').onclick = () => {
+  minPrice = parseInt(minInput.value.replace(/\s/g,'')) || 0;
+  maxPrice = parseInt(maxInput.value.replace(/\s/g,'')) || Infinity;
+  updateProducts();
+  filterMenu.style.display = 'none';
+};
+
+document.getElementById('resetRangeBtn').onclick = () => {
+  minPrice = 0;
+  maxPrice = Infinity;
+  minInput.value = '';
+  maxInput.value = '';
+  updateProducts();
+  filterMenu.style.display = 'none';
+};
+
+document.getElementById('searchInput').addEventListener('input', updateProducts);
+
+document.getElementById('homeNav').onclick = () => window.location.href = 'index.html';
+document.getElementById('catalogNav').onclick = () => window.location.href = 'katalog.html';
+document.getElementById('favNav').onclick = () => window.location.href = 'index.html#favoritesSection';
+document.getElementById('cartNav').onclick = () => window.location.href = 'cart.html';
+
+loadProducts();
+</script>
+</body>
+</html>
